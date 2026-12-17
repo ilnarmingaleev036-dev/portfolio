@@ -214,3 +214,20 @@ body::before{background:linear-gradient(125deg,rgba(8,10,18,.88),rgba(12,14,25,.
   font-weight:600;
  }
 }
+
+
+/* MONO intro transition */
+.intro-screen{
+ position:fixed;inset:0;z-index:99999;display:grid;place-items:center;
+ background:radial-gradient(ellipse at 50% 45%,#211d36 0%,#10111c 48%,#07080d 100%);
+ opacity:1;visibility:visible;transition:opacity .72s cubic-bezier(.7,0,.2,1),visibility .72s;
+}
+.intro-screen.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.intro-mark{position:relative;font-family:Unbounded,Manrope,sans-serif;font-size:clamp(42px,8vw,76px);font-weight:700;letter-spacing:-.085em;color:#f5f2ff;animation:introMark .8s cubic-bezier(.2,.8,.2,1) both}
+.intro-mark span{color:#b9a5ff}
+.intro-caption{position:absolute;top:calc(50% + 66px);left:50%;transform:translateX(-50%);font-size:10px;font-weight:600;letter-spacing:.28em;color:#aaa5c0;white-space:nowrap}
+.intro-track{position:absolute;left:50%;top:calc(50% + 102px);width:116px;height:2px;transform:translateX(-50%);overflow:hidden;background:rgba(185,165,255,.15);border-radius:4px}
+.intro-track::after{content:"";display:block;width:45%;height:100%;background:#c8b7ff;box-shadow:0 0 12px #a99aff;animation:introLoad .85s ease-in-out both}
+@keyframes introMark{from{opacity:0;transform:translateY(16px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes introLoad{from{transform:translateX(-110%)}to{transform:translateX(245%)}}
+@media(prefers-reduced-motion:reduce){.intro-screen{display:none!important}.intro-mark,.intro-track::after{animation:none!important}}
