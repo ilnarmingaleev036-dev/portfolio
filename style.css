@@ -197,3 +197,20 @@ body::before{background:linear-gradient(125deg,rgba(8,10,18,.88),rgba(12,14,25,.
  .reveal{transition:none!important}
  .cursor-glow{display:none!important}
 }
+
+
+/* Improve readability of small text */
+.eyebrow,.hero-meta,.preview-top,.work-type,.beam-caption,
+.radar-ui small,.subpage-lead,.work-details p,.stack-item span,
+.site-footer,.main-nav a,.header-cta,.hero-foot,.marquee{
+ font-weight:600;
+}
+.preview-top,.eyebrow,.work-type,.radar-ui small{
+ letter-spacing:.09em;
+}
+@media(max-width:600px){
+ .eyebrow,.hero-meta,.preview-top,.work-type,.radar-ui small,
+ .subpage-lead,.work-details p,.stack-item span,.site-footer{
+  font-weight:600;
+ }
+}
