@@ -34,7 +34,11 @@ if(!reduce){
  const intro=document.createElement('div');
  intro.className='intro-screen';
  intro.setAttribute('aria-hidden','true');
- intro.innerHTML='<div class="intro-mark">mono<span>.</span></div><div class="intro-caption">DIGITAL PORTFOLIO / 2026</div><div class="intro-track"></div>';
+ const mark=document.createElement('div');mark.className='intro-mark';mark.append(document.createTextNode('mono'));
+ const dot=document.createElement('span');dot.textContent='.';mark.append(dot);
+ const caption=document.createElement('div');caption.className='intro-caption';caption.textContent='DIGITAL PORTFOLIO / 2026';
+ const track=document.createElement('div');track.className='intro-track';
+ intro.append(mark,caption,track);
  document.body.prepend(intro);
  window.addEventListener('pageshow',event=>{if(event.persisted)intro.remove()},{once:true});
  window.setTimeout(()=>intro.classList.add('is-leaving'),760);
