@@ -61,3 +61,56 @@ body:has(.cursor-glow:hover) .cursor-glow{opacity:1}
 @media(hover:hover) and (pointer:fine){.cursor-glow{opacity:.8}}
 @media(max-width:800px){body{background-attachment:scroll}.cursor-glow{display:none}.reveal{filter:none;transform:translateY(20px)}}
 @media(prefers-reduced-motion:reduce){.page-enter{animation:none}.reveal{filter:none}}
+
+
+/* Typography refinement */
+.hero h1,.subpage-title{letter-spacing:-.045em}
+.logo{letter-spacing:-.045em}
+.beam-emblem{letter-spacing:-.055em}
+.work-details h3{letter-spacing:-.025em}
+.about-content h2{letter-spacing:-.045em}
+.radar-ui b{letter-spacing:.16em;line-height:1.3}
+@media(max-width:600px){
+ .hero h1,.subpage-title{letter-spacing:-.035em}
+ .beam-emblem{letter-spacing:-.04em}
+}
+
+/* Rust Radar: centered 360-degree scanner */
+.rust-preview{isolation:isolate}
+.radar-ui{overflow:hidden}
+.radar-circle{
+ width:min(270px,78vw);height:min(270px,78vw);
+ z-index:0;
+ background:
+  repeating-radial-gradient(circle,transparent 0 43px,rgba(184,197,255,.22) 44px 45px),
+  linear-gradient(90deg,transparent calc(50% - .5px),rgba(184,197,255,.3) 50%,transparent calc(50% + .5px)),
+  linear-gradient(transparent calc(50% - .5px),rgba(184,197,255,.3) 50%,transparent calc(50% + .5px));
+ border-color:rgba(184,197,255,.5);
+ box-shadow:0 0 35px rgba(139,145,255,.12),inset 0 0 30px rgba(139,145,255,.07);
+}
+.radar-sweep{
+ width:min(270px,78vw);height:min(270px,78vw);
+ left:50%;top:50%;
+ transform:translate(-50%,-50%) rotate(0deg);
+ transform-origin:center center;
+ border:0;
+ border-radius:50%;
+ z-index:1;
+ background:conic-gradient(
+  from 0deg,
+  transparent 0deg 300deg,
+  rgba(184,197,255,.015) 315deg,
+  rgba(184,197,255,.055) 338deg,
+  rgba(184,197,255,.2) 359deg,
+  rgba(184,197,255,.28) 360deg
+ );
+ animation:radarSpin 6s linear infinite;
+}
+.radar-sweep::after{
+ content:"";position:absolute;inset:0;border-radius:50%;
+ background:conic-gradient(from 0deg,transparent 0deg 358deg,rgba(210,220,255,.95) 359deg 360deg);
+}
+.radar-ui b,.radar-ui small{z-index:2;text-shadow:0 2px 18px #090b12}
+.radar-ui small{color:#c6caff}
+@keyframes radarSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.radar-sweep{animation:none}}
