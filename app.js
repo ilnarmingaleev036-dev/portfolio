@@ -28,4 +28,17 @@ if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
  document.documentElement.addEventListener('pointerleave',()=>{glow.style.opacity='0'});
  document.documentElement.addEventListener('pointerenter',()=>{glow.style.opacity='0.8'});
 }
+
+/* Branded entrance animation */
+if(!reduce){
+ const intro=document.createElement('div');
+ intro.className='intro-screen';
+ intro.setAttribute('aria-hidden','true');
+ intro.innerHTML='<div class="intro-mark">mono<span>.</span></div><div class="intro-caption">DIGITAL PORTFOLIO / 2026</div><div class="intro-track"></div>';
+ document.body.prepend(intro);
+ window.addEventListener('pageshow',event=>{if(event.persisted)intro.remove()},{once:true});
+ window.setTimeout(()=>intro.classList.add('is-leaving'),760);
+ window.setTimeout(()=>intro.remove(),1550);
+}
+
 })();
