@@ -163,3 +163,37 @@ body:has(.cursor-glow:hover) .cursor-glow{opacity:1}
  from{transform:translate(-50%,-50%) rotate(0deg)}
  to{transform:translate(-50%,-50%) rotate(360deg)}
 }
+
+
+/* Performance pass: keep the visual style, reduce expensive paint work */
+.noise{display:none!important}
+body{background-attachment:scroll!important}
+.site-header{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body::before{background:linear-gradient(125deg,rgba(8,10,18,.88),rgba(12,14,25,.72) 48%,rgba(8,12,20,.88))}
+.reveal{
+ filter:none!important;
+ transition:opacity .55s ease,transform .55s cubic-bezier(.2,.75,.2,1)!important;
+}
+.reveal.visible{filter:none!important}
+.page-enter{animation:pageEnterFast .45s ease-out both}
+@keyframes pageEnterFast{
+ from{opacity:0;transform:translate3d(0,7px,0)}
+ to{opacity:1;transform:translate3d(0,0,0)}
+}
+.work-visual{box-shadow:0 10px 28px rgba(0,0,0,.14);transition:transform .35s ease,border-color .3s ease}
+.work-card:hover .work-visual{box-shadow:0 14px 34px rgba(45,50,100,.13);transform:translateY(-4px)}
+.cursor-glow{
+ left:0;top:0;
+ transform:translate3d(-50%,-50%,0);
+ will-change:transform;
+ contain:layout paint;
+}
+@media(max-width:800px){
+ .site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(9,11,18,.96)}
+ .work-card:hover .work-visual{transform:none;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .page-enter{animation:none!important}
+ .reveal{transition:none!important}
+ .cursor-glow{display:none!important}
+}
