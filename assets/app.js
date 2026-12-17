@@ -3,8 +3,8 @@ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.body.classList.add('page-enter');
 const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.main-nav');
 if(menu&&nav){
- menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
- nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+ menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню')});
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Открыть меню')}));
  document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target)){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}});
 }
 const revealTargets=document.querySelectorAll('.hero-title-wrap,.hero-foot,.section-heading,.work-card,.about-content,.stack-item,.process-grid article,.contact-section h2,.contact-bottom,.subpage>*,.detail-work,.about-cards article,.contact-row');
