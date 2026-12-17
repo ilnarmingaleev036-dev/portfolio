@@ -1,2 +1,20 @@
-# portfolio
-my portfolio
+# MONO — Digital Universe
+
+Статический многостраничный сайт-портфолио.
+
+## Страницы
+- `index.html` — главная
+- `projects.html` — каталог и презентации проектов
+- `about.html` — информация о создателе и принципы
+- `contact.html` — контакты и GitHub
+
+## Запуск
+Открой `index.html` в браузере.
+
+## Публикация на GitHub Pages
+1. Создай новый публичный репозиторий.
+2. Загрузи содержимое архива в корень репозитория.
+3. В Settings → Pages выбери Deploy from a branch, ветку `main`, папку `/root`.
+4. Сохрани. Сайт появится по адресу GitHub Pages.
+
+Все внешние ссылки на BeamG Hub и Rust Radar уже подключены.
