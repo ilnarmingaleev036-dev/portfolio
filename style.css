@@ -231,3 +231,23 @@ body::before{background:linear-gradient(125deg,rgba(8,10,18,.88),rgba(12,14,25,.
 @keyframes introMark{from{opacity:0;transform:translateY(16px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 @keyframes introLoad{from{transform:translateX(-110%)}to{transform:translateX(245%)}}
 @media(prefers-reduced-motion:reduce){.intro-screen{display:none!important}.intro-mark,.intro-track::after{animation:none!important}}
+
+
+/* PROKAZNIK identity: make the signature clear and prominent */
+.hero-title-wrap>.eyebrow{
+ font-size:clamp(14px,1.25vw,17px);
+ line-height:1.5;
+ font-weight:800;
+ letter-spacing:.2em;
+ margin-bottom:26px;
+ color:#d5c7ff;
+}
+.subpage>.eyebrow{
+ font-size:clamp(13px,1.1vw,16px);
+ font-weight:800;
+ letter-spacing:.19em;
+}
+@media(max-width:600px){
+ .hero-title-wrap>.eyebrow{font-size:13px;letter-spacing:.13em}
+ .subpage>.eyebrow{font-size:12px;letter-spacing:.12em}
+}
