@@ -114,3 +114,52 @@ body:has(.cursor-glow:hover) .cursor-glow{opacity:1}
 .radar-ui small{color:#c6caff}
 @keyframes radarSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.radar-sweep{animation:none}}
+
+
+/* Radar defect fix: keep the sweep ray clipped to the radar circle */
+.radar-ui{isolation:isolate;overflow:hidden}
+.radar-circle{z-index:0;pointer-events:none}
+.radar-sweep{
+ position:absolute;
+ width:min(270px,78vw);
+ height:min(270px,78vw);
+ left:50%;
+ top:50%;
+ bottom:auto;
+ right:auto;
+ margin:0;
+ padding:0;
+ border:0!important;
+ border-radius:50%;
+ overflow:hidden;
+ clip-path:circle(50%);
+ transform:translate(-50%,-50%) rotate(0deg);
+ transform-origin:center center;
+ background:conic-gradient(
+  from 0deg,
+  rgba(184,197,255,0) 0deg 300deg,
+  rgba(184,197,255,.025) 320deg,
+  rgba(184,197,255,.09) 345deg,
+  rgba(184,197,255,.2) 360deg
+ );
+ animation:radarSpin 6s linear infinite;
+ z-index:1;
+ pointer-events:none;
+}
+.radar-sweep::after{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:0;
+ width:1px;
+ height:50%;
+ background:linear-gradient(to top,rgba(210,220,255,.95),rgba(210,220,255,.08));
+ box-shadow:0 0 7px rgba(184,197,255,.55);
+ transform:none;
+ border:0;
+}
+.radar-ui b,.radar-ui small{position:relative;z-index:2}
+@keyframes radarSpin{
+ from{transform:translate(-50%,-50%) rotate(0deg)}
+ to{transform:translate(-50%,-50%) rotate(360deg)}
+}
