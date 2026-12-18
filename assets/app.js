@@ -5,7 +5,8 @@ const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.m
 if(menu&&nav){
  menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню')});
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Открыть меню')}));
- document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target)){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Открыть меню');menu.focus()}});
+ document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target)){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Открыть меню')}});
 }
 const revealTargets=document.querySelectorAll('.hero-title-wrap,.hero-foot,.section-heading,.work-card,.about-content,.stack-item,.process-grid article,.contact-section h2,.contact-bottom,.subpage>*,.detail-work,.about-cards article,.contact-row');
 revealTargets.forEach(el=>el.classList.add('reveal'));
