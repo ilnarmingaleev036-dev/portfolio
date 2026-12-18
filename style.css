@@ -422,3 +422,22 @@ main,.site-footer{z-index:1}
  .ambient-orb-a,.ambient-orb-b,.hero h1,.subpage-title{animation:none!important}
  .hero h1,.subpage-title{background-position:50% 50%}
 }
+
+
+/* Fix: prevent the mobile hero title and decorative elements from being clipped. */
+.hero{width:100%;min-width:0;overflow:hidden}
+.hero-title-wrap{width:100%;min-width:0;max-width:100%;position:relative;z-index:3}
+.hero h1{width:100%;max-width:100%;min-width:0;overflow-wrap:normal;word-break:normal}
+.hero-sticker{z-index:4;max-width:calc(100vw - 32px)}
+@media(max-width:800px){
+ .hero-title-wrap{padding-top:clamp(72px,18vw,115px)}
+ .hero h1{font-size:clamp(46px,10.4vw,84px);line-height:1.04;letter-spacing:-.075em}
+ .hero-orbit{max-width:100vw;pointer-events:none}
+}
+@media(max-width:480px){
+ .hero{min-height:0;padding-bottom:38px}
+ .hero-title-wrap{padding-top:clamp(70px,20vw,105px)}
+ .hero h1{font-size:clamp(40px,10.1vw,48px);line-height:1.08;letter-spacing:-.065em}
+ .hero-sticker{width:72px;height:72px;right:2%;top:20%;font-size:7px}
+ .hero-foot{gap:14px}
+}
