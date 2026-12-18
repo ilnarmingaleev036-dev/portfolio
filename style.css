@@ -492,3 +492,24 @@ main,.site-footer{z-index:1}
  .marquee-group b{padding:0 20px}
 }
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+
+/* Override legacy .marquee div animation: only the full track must move. */
+.marquee .marquee-track{
+ width:max-content;
+ display:flex;
+ animation:marqueeConveyor 28s linear infinite;
+}
+.marquee .marquee-group{
+ width:auto;
+ flex:0 0 auto;
+ display:flex;
+ animation:none;
+}
+@keyframes marqueeConveyor{
+ from{transform:translate3d(0,0,0)}
+ to{transform:translate3d(-50%,0,0)}
+}
+@media(hover:hover){
+ .marquee:hover .marquee-track{animation-play-state:paused}
+}
