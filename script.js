@@ -286,29 +286,47 @@
     });
   }
 
-  /* ================= БЕГУЩАЯ СТРОКА ОТ СКОРОСТИ СКРОЛЛА ================= */
+  /* ================= БЕГУЩАЯ СТРОКА: БЕСШОВНЫЙ ЦИКЛ + СКОРОСТЬ ОТ СКРОЛЛА ================= */
   const ticker = $(".ticker-track");
-  if (ticker && !reduce) {
-    let pos = 0, vel = 0, lastY = window.scrollY || 0, hover = false;
-    const strip = ticker.parentElement;
-    strip?.addEventListener("mouseenter", () => { hover = true; });
-    strip?.addEventListener("mouseleave", () => { hover = false; });
-    (function tickerLoop() {
-      const y = window.scrollY || 0;
-      const dy = y - lastY;
-      lastY = y;
-      vel += (dy - vel) * .1;
-      let speed = .55 + Math.max(-6, Math.min(12, vel * .3));
-      speed = Math.max(.12, speed);
-      if (hover) speed *= .35;
-      pos -= speed;
-      const half = ticker.scrollWidth / 2;
-      if (half > 0) {
-        const offset = ((pos % half) + half) % half - half;
-        ticker.style.transform = "translate3d(" + offset.toFixed(2) + "px,0,0)";
-      }
-      requestAnimationFrame(tickerLoop);
-    })();
+  if (ticker) {
+    // собираем две одинаковые широкие группы — лента крутится бесконечно без рывков
+    const phrase = ticker.innerHTML.trim();
+    ticker.innerHTML = "";
+    const group = document.createElement("span");
+    group.className = "tk-group";
+    group.innerHTML = (phrase + "&nbsp;").repeat(6);
+    const clone = group.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    ticker.append(group, clone);
+
+    if (!reduce) {
+      let groupWidth = 0;
+      const measure = () => { groupWidth = group.getBoundingClientRect().width; };
+      measure();
+      window.addEventListener("resize", measure);
+      if (document.fonts?.ready) document.fonts.ready.then(measure);
+      setTimeout(measure, 900);
+
+      let pos = 0, vel = 0, lastY = window.scrollY || 0, hover = false;
+      const strip = ticker.parentElement;
+      strip?.addEventListener("mouseenter", () => { hover = true; });
+      strip?.addEventListener("mouseleave", () => { hover = false; });
+      (function tickerLoop() {
+        const y = window.scrollY || 0;
+        const dy = y - lastY;
+        lastY = y;
+        vel += (dy - vel) * .1;
+        let speed = .7 + Math.max(-6, Math.min(12, vel * .32));
+        speed = Math.max(.15, speed);
+        if (hover) speed *= .35;
+        pos += speed;
+        if (groupWidth > 0) {
+          const offset = pos % groupWidth;
+          ticker.style.transform = "translate3d(" + (-offset).toFixed(2) + "px,0,0)";
+        }
+        requestAnimationFrame(tickerLoop);
+      })();
+    }
   }
 
   /* ================= ПАРАЛЛАКС В ОБЛОЖКАХ ПРОЕКТОВ ================= */
@@ -330,6 +348,171 @@
         art.style.setProperty("--py", "0");
       });
     });
+  }
+
+  /* ================= ФОН: ЧАСТИЦЫ, СЕТКА, ПРОЖЕКТОР ================= */
+  if (!reduce) {
+    const canvas = document.createElement("canvas");
+    canvas.id = "bgCanvas";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.append(canvas);
+    const ctx = canvas.getContext("2d");
+    let W = 0, H = 0, DPR = 1;
+    const dots = [];
+    const sparks = [];
+    const pointer = { x: -9999, y: -9999, sx: window.innerWidth / 2, sy: window.innerHeight / 2, active: false };
+
+    const spawnDots = () => {
+      dots.length = 0;
+      const n = Math.min(64, Math.max(22, Math.floor(W * H / 26000)));
+      for (let i = 0; i < n; i++) {
+        dots.push({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28,
+          r: Math.random() * 1.5 + .6, a: Math.random() * .35 + .2
+        });
+      }
+    };
+    const resizeCanvas = () => {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * DPR; canvas.height = H * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      spawnDots();
+    };
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("mousemove", e => {
+      pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+    }, { passive: true });
+    window.addEventListener("mouseout", () => { pointer.active = false; pointer.x = -9999; pointer.y = -9999; });
+    window.addEventListener("pointerdown", e => {
+      for (let i = 0; i < 14; i++) {
+        const a = Math.random() * Math.PI * 2, sp = Math.random() * 3.6 + 1;
+        sparks.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: Math.random() * 2 + .8, life: 1 });
+      }
+    });
+
+    (function bgLoop() {
+      const light = root.dataset.theme === "light";
+      const base = light ? 15 : 240;
+      ctx.clearRect(0, 0, W, H);
+
+      // мягкий прожектор за курсором
+      pointer.sx += (pointer.x - pointer.sx) * .08;
+      pointer.sy += (pointer.y - pointer.sy) * .08;
+      if (pointer.active) {
+        const g = ctx.createRadialGradient(pointer.sx, pointer.sy, 0, pointer.sx, pointer.sy, 420);
+        g.addColorStop(0, light ? "rgba(0,0,0,.055)" : "rgba(255,255,255,.07)");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // дрейфующие частицы + отталкивание от курсора
+      for (let i = 0; i < dots.length; i++) {
+        const p = dots[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -20) p.x = W + 20; else if (p.x > W + 20) p.x = -20;
+        if (p.y < -20) p.y = H + 20; else if (p.y > H + 20) p.y = -20;
+        const dx = p.x - pointer.x, dy = p.y - pointer.y, d2 = dx * dx + dy * dy;
+        if (d2 < 150 * 150 && d2 > .01) {
+          const d = Math.sqrt(d2), f = (150 - d) / 150 * 1.1;
+          p.x += dx / d * f; p.y += dy / d * f;
+        }
+      }
+
+      // тонкие линии между близкими частицами
+      ctx.lineWidth = 1;
+      for (let i = 0; i < dots.length; i++) {
+        const a = dots[i];
+        for (let j = i + 1; j < dots.length; j++) {
+          const b = dots[j];
+          const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+          if (d2 < 135 * 135) {
+            const al = (1 - Math.sqrt(d2) / 135) * (light ? .1 : .12);
+            ctx.strokeStyle = "rgba(" + base + "," + base + "," + base + "," + al.toFixed(3) + ")";
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+      }
+
+      ctx.fillStyle = "rgb(" + base + "," + base + "," + base + ")";
+      for (let i = 0; i < dots.length; i++) {
+        const p = dots[i];
+        ctx.globalAlpha = p.a * (light ? .8 : 1);
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // искры от клика
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx; s.y += s.vy; s.vx *= .96; s.vy *= .96; s.vy += .04; s.life -= .02;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.globalAlpha = s.life * .8;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r * s.life + .4, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(bgLoop);
+    })();
+  }
+
+  /* ================= ВОЛНА БУКВ В ЗАГОЛОВКАХ ================= */
+  if (finePointer && !reduce) {
+    const splitChars = node => {
+      [...node.childNodes].forEach(child => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          if (!child.textContent) return;
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            [...part].forEach(ch => {
+              const s = document.createElement("span");
+              s.className = "ch";
+              s.textContent = ch;
+              frag.appendChild(s);
+            });
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== "BR") {
+          splitChars(child);
+        }
+      });
+    };
+
+    $$(".hero h1, .page-title, .section h2, .skills-section h2")
+      .filter(el => !el.closest(".statement") && !$(".w", el))
+      .forEach(el => {
+        splitChars(el);
+        const chars = $$(".ch", el);
+        let rects = null;
+        el.addEventListener("mouseenter", () => {
+          rects = chars.map(c => {
+            const r = c.getBoundingClientRect();
+            return { el: c, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+          });
+        });
+        el.addEventListener("mousemove", e => {
+          if (!rects) return;
+          const maxD = 150;
+          for (let i = 0; i < rects.length; i++) {
+            const o = rects[i];
+            const dx = e.clientX - o.cx, dy = e.clientY - o.cy;
+            const d = Math.sqrt(dx * dx + dy * dy);
+            if (d < maxD) {
+              const f = 1 - d / maxD;
+              o.el.style.transform = "translateY(" + (-f * 16).toFixed(1) + "px) scale(" + (1 + f * .12).toFixed(2) + ") rotate(" + ((dx > 0 ? 1 : -1) * f * 4).toFixed(1) + "deg)";
+            } else if (o.el.style.transform) {
+              o.el.style.transform = "";
+            }
+          }
+        });
+        el.addEventListener("mouseleave", () => {
+          rects = null;
+          chars.forEach(c => { c.style.transform = ""; });
+        });
+      });
   }
 
   /* ================= СТАРТ ================= */
