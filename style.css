@@ -1,1 +1,184 @@
 :root{color-scheme:dark;--bg:#09080d;--surface:#121018;--surface-2:#191521;--text:#f4f0f8;--muted:#a49baa;--line:rgba(255,255,255,.12);--accent:#a970ff;--accent-2:#c49bff;--shadow:0 24px 80px rgba(0,0,0,.25)}:root[data-theme=light]{color-scheme:light;--bg:#f6f3fa;--surface:#fff;--surface-2:#eee8f5;--text:#17121e;--muted:#62596c;--line:rgba(25,15,35,.14);--accent:#793bd0;--accent-2:#9b63e9;--shadow:0 24px 80px rgba(40,20,60,.09)}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;line-height:1.55;overflow-x:hidden;transition:background .25s,color .25s}a{color:inherit;text-decoration:none}button{font:inherit}.container{width:min(1180px,calc(100% - 64px));margin-inline:auto}.ambient{position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(100px);opacity:.2}.ambient-one{width:420px;height:420px;background:#7835ca;top:80px;right:-190px}.ambient-two{width:300px;height:300px;background:#51258d;top:55%;left:-190px;opacity:.13}.site-header{width:min(1320px,calc(100% - 64px));margin:auto;min-height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:10}.brand{font:700 23px "Space Grotesk",sans-serif;letter-spacing:-1.5px}.brand span,.accent{color:var(--accent)}.site-nav{display:flex;gap:34px;margin-left:auto;margin-right:42px}.site-nav a,.theme-toggle{font-size:12px;color:var(--muted);transition:color .2s}.site-nav a:hover,.site-nav a.is-active{color:var(--text)}.site-nav a.is-active:after{content:"";display:block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin:5px auto -10px}.theme-toggle{display:flex;align-items:center;gap:9px;background:transparent;border:1px solid var(--line);border-radius:30px;padding:10px 14px;color:var(--text);cursor:pointer}.theme-icon{font-size:17px;color:var(--accent)}.menu-toggle{display:none;background:none;border:0;padding:10px}.menu-toggle span{display:block;width:23px;height:2px;background:var(--text);margin:5px}.hero{min-height:690px;padding-top:68px;padding-bottom:72px;position:relative}.hero-kicker,.eyebrow,.project-type,.art-label,.art-index{font-size:10px;letter-spacing:1.6px;font-weight:800;color:var(--muted)}.hero-kicker{display:flex;align-items:center;gap:12px}.status-dot{width:7px;height:7px;border-radius:50%;background:#a970ff;box-shadow:0 0 15px var(--accent)}.kicker-line{width:55px;height:1px;background:var(--line)}.hero-intro{font-size:17px;color:var(--muted);margin:88px 0 10px}.hero-intro span{color:var(--text);font-weight:800}.hero h1,.page-title{font:700 clamp(58px,9.3vw,126px)/.93 "Space Grotesk",sans-serif;letter-spacing:-.085em;margin:0;max-width:980px}.hero h1 .outline-word{-webkit-text-stroke:1px var(--text);color:transparent}.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;margin-top:45px}.hero-bottom p,.section-note,.statement-bottom p{color:var(--muted);font-size:14px;line-height:1.8}.hero-actions{display:flex;gap:12px}.button{min-height:52px;padding:0 21px;display:inline-flex;align-items:center;justify-content:center;gap:25px;border:1px solid var(--line);border-radius:4px;font-size:12px;font-weight:800;transition:transform .2s,background .2s,border-color .2s}.button:hover{transform:translateY(-3px)}.button span{font-size:17px}.button-primary{background:var(--accent);border-color:var(--accent);color:#130b1d}.button-primary:hover{background:var(--accent-2)}.button-ghost{background:transparent}.button-light{background:#f5efff;color:#21132e;border-color:#f5efff}.hero-index{position:absolute;right:0;top:48%;font:600 11px "Space Grotesk";color:var(--muted);line-height:2}.ticker{overflow:hidden;border-block:1px solid var(--line);background:var(--surface);padding:17px 0}.ticker-track{white-space:nowrap;width:max-content;animation:ticker 28s linear infinite;font:700 13px "Space Grotesk";letter-spacing:2px}.ticker i{font-style:normal;color:var(--accent);padding:0 26px}@keyframes ticker{to{transform:translateX(-50%)}}.section{padding-top:112px;padding-bottom:112px}.section-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:38px}.eyebrow{margin:0 0 18px}.section h2,.statement h2,.contact-strip h2{font:700 clamp(35px,5.5vw,68px)/1.02 "Space Grotesk";letter-spacing:-.065em;margin:0}.section h2 span,.statement h2 span,.contact-strip h2 span,.page-title span{color:var(--accent)}.text-link{font-size:12px;font-weight:800;border-bottom:1px solid var(--accent);padding-bottom:8px}.text-link span{color:var(--accent);padding-left:12px}.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.project-card{min-width:0}.project-art,.detail-cover{position:relative;overflow:hidden;min-height:310px;display:flex;flex-direction:column;justify-content:space-between;padding:24px;background:var(--surface-2);border:1px solid var(--line);isolation:isolate}.project-art:before,.detail-cover:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 75% 45%,rgba(169,112,255,.35),transparent 38%),linear-gradient(135deg,transparent 30%,rgba(169,112,255,.08))}.art-label,.art-index{color:var(--muted);z-index:1}.art-title{font:700 clamp(40px,6vw,76px)/.9 "Space Grotesk";letter-spacing:-.08em;z-index:1}.art-orbit{position:absolute;width:270px;height:270px;border:1px solid rgba(190,145,255,.35);border-radius:50%;right:7%;top:12%;box-shadow:0 0 0 28px rgba(169,112,255,.035),0 0 0 58px rgba(169,112,255,.025);z-index:-1}.art-beam:before{background:radial-gradient(circle at 75% 45%,rgba(245,105,66,.3),transparent 40%),linear-gradient(135deg,#141019,#21151d)}.art-rust:before{background:radial-gradient(circle at 70% 45%,rgba(255,130,65,.28),transparent 40%),linear-gradient(135deg,#101515,#17221f)}.art-mark:before{background:radial-gradient(circle at 75% 45%,rgba(169,112,255,.38),transparent 42%),linear-gradient(135deg,#111018,#211a2d)}.art-sonora:before{background:radial-gradient(circle at 75% 45%,rgba(102,80,255,.4),transparent 42%),linear-gradient(135deg,#0d0e19,#17132b)}.project-info{display:flex;justify-content:space-between;gap:20px;padding:21px 2px 6px}.project-type{margin:0 0 8px;font-size:9px}.project-info h3{font:700 25px "Space Grotesk";letter-spacing:-1px;margin:0 0 7px}.project-info p:not(.project-type){font-size:13px;color:var(--muted);margin:0;max-width:460px}.tag-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.tag-list span,.skill-chips span{border:1px solid var(--line);border-radius:30px;padding:7px 11px;font-size:10px;color:var(--muted)}.card-arrow{flex:none;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--accent);transition:background .2s,color .2s}.card-arrow:hover{background:var(--accent);color:#130b1d}.statement{background:var(--surface);border-block:1px solid var(--line);padding:105px 0}.statement h2{font-size:clamp(39px,6.6vw,82px)}.statement h2 span{color:var(--muted)}.statement-bottom{display:flex;align-items:flex-end;justify-content:space-between;margin-top:35px}.statement-bottom p{max-width:430px}.skill-chips{display:flex;flex-wrap:wrap;gap:12px}.skill-chips span{font-size:13px;padding:12px 17px;color:var(--text)}.contact-strip{border-top:1px solid var(--line);padding-top:70px;padding-bottom:95px;display:flex;align-items:flex-end;justify-content:space-between}.contact-strip h2{font-size:clamp(34px,5.2vw,64px)}.round-link{width:75px;height:75px;border-radius:50%;background:var(--accent);color:#160c20;display:grid;place-items:center;font-size:30px;transition:transform .2s}.round-link:hover{transform:rotate(45deg)}.site-footer{min-height:100px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}.site-footer>span,.site-footer>div{font-size:10px;letter-spacing:1px;color:var(--muted)}.site-footer>div{display:flex;gap:22px}.site-footer a:hover{color:var(--accent)}.subpage{padding-top:90px;padding-bottom:110px;min-height:70vh}.page-title{font-size:clamp(55px,9vw,112px);margin-bottom:25px}.page-lead{font-size:clamp(16px,2vw,21px);line-height:1.7;color:var(--muted);max-width:760px;margin:0 0 55px}.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:45px 0 80px;border-top:1px solid var(--line)}.about-note{background:var(--surface);padding:35px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line)}.note-mark{font:700 70px "Space Grotesk";color:var(--accent);line-height:.7}.about-note p{font-size:20px;line-height:1.6;margin:25px 0 0}.about-copy h2{font:700 14px "Space Grotesk";letter-spacing:1px;margin:0 0 13px}.about-copy p{font-size:14px;color:var(--muted);line-height:1.9;margin:0 0 28px}.skills-section{padding-top:55px;border-top:1px solid var(--line)}.skills-section h2{font:700 clamp(38px,5vw,62px) "Space Grotesk";margin:0 0 30px}.skills-list{border-top:1px solid var(--line)}.skills-list article{display:grid;grid-template-columns:1fr 1.4fr;gap:25px;padding:22px 0;border-bottom:1px solid var(--line)}.skills-list h3{font-size:15px;margin:0}.skills-list p{font-size:14px;color:var(--muted);margin:0}.about-end{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:45px;border-top:1px solid var(--line)}.about-end p{max-width:520px;color:var(--muted)}.project-grid-all{margin-top:20px}.project-grid-all .project-art{min-height:285px}.detail-cover{min-height:390px;margin:20px 0 70px}.detail-cover .art-title{font-size:clamp(70px,12vw,130px)}.project-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 65px}.project-detail-grid section{border-top:1px solid var(--line);padding-top:20px}.project-detail-grid h2{font:700 21px "Space Grotesk";margin:0 0 12px}.project-detail-grid section>p:last-child{font-size:14px;color:var(--muted);line-height:1.8;margin:0}.detail-tech{margin-top:60px;padding-top:25px;border-top:1px solid var(--line)}.detail-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:35px}.detail-actions .text-link{margin-left:auto}.contact-page{max-width:1000px}.github-card{display:flex;justify-content:space-between;align-items:center;padding:30px 34px;border:1px solid var(--line);background:var(--surface);transition:border-color .2s,transform .2s}.github-card:hover{border-color:var(--accent);transform:translateY(-3px)}.github-card small,.github-card strong{display:block}.github-card small{font-size:10px;letter-spacing:1.5px;color:var(--muted);margin-bottom:9px}.github-card strong{font:700 clamp(16px,3vw,27px) "Space Grotesk";overflow-wrap:anywhere}.github-card>b{font-size:32px;color:var(--accent)}.contact-footnote{font-size:12px;color:var(--muted);margin-top:22px}.secret-toast{position:fixed;z-index:30;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--accent);color:#160c20;padding:14px 20px;border-radius:5px;font-size:13px;font-weight:800;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}.secret-toast.show{opacity:1;transform:translate(-50%,0)}.in-view{animation:rise .55s both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}:focus-visible{outline:2px solid var(--accent);outline-offset:4px}::selection{background:var(--accent);color:#160c20}@media(max-width:800px){.container,.site-header{width:calc(100% - 40px)}.site-header{min-height:74px}.menu-toggle{display:block;order:3}.theme-toggle{margin-left:auto;margin-right:12px}.theme-label{display:none}.site-nav{display:none;position:absolute;top:73px;left:-20px;right:-20px;margin:0;padding:22px 25px 26px;background:var(--surface);border-bottom:1px solid var(--line);flex-direction:column;gap:20px}.site-nav.is-open{display:flex}.site-nav a{font-size:14px}.site-nav a.is-active:after{display:none}.hero{min-height:650px;padding-top:48px}.hero-intro{margin-top:95px}.hero h1{font-size:clamp(56px,12vw,95px)}.hero-index{display:none}.hero-bottom{align-items:flex-start;flex-direction:column;gap:24px}.hero-actions{flex-wrap:wrap}.section{padding-top:80px;padding-bottom:80px}.section-top{align-items:flex-start;gap:20px;flex-direction:column}.project-grid{gap:30px 15px}.project-art{min-height:250px;padding:17px}.project-info h3{font-size:21px}.statement{padding:80px 0}.statement-bottom{align-items:flex-start;flex-direction:column;gap:15px}.about-layout{grid-template-columns:1fr;gap:25px}.about-note{min-height:200px}.subpage{padding-top:65px}.detail-cover{min-height:300px}.project-detail-grid{gap:30px}.site-footer{padding:25px 0;flex-wrap:wrap}.site-footer>span{order:3;width:100%}}@media(max-width:520px){.container,.site-header{width:calc(100% - 32px)}.brand{font-size:21px}.hero{min-height:620px;padding-top:38px}.hero-kicker{font-size:8px;letter-spacing:1px;gap:8px}.kicker-line{width:20px}.hero-intro{font-size:15px;margin-top:100px}.hero h1{font-size:clamp(48px,13vw,68px)}.hero-bottom p{font-size:13px}.hero-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.button{padding:0 12px;gap:12px;font-size:11px;min-height:49px}.ticker{padding:14px 0}.section{padding-top:65px;padding-bottom:65px}.section h2,.statement h2{font-size:clamp(34px,9vw,48px)}.project-grid{grid-template-columns:1fr}.project-art{min-height:260px}.project-info{padding-top:15px}.project-info h3{font-size:23px}.statement{padding:65px 0}.contact-strip{padding-top:55px;padding-bottom:65px;align-items:flex-start;gap:20px}.contact-strip h2{font-size:clamp(31px,8vw,42px)}.round-link{width:52px;height:52px;font-size:23px;flex:none}.site-footer{gap:14px}.site-footer>div{gap:12px}.site-footer>span{font-size:8px}.page-title{font-size:clamp(49px,13vw,72px)}.page-lead{font-size:15px;margin-bottom:38px}.skills-list article{grid-template-columns:1fr;gap:7px}.about-end{align-items:flex-start;flex-direction:column}.project-detail-grid{grid-template-columns:1fr;gap:25px}.detail-cover{min-height:260px;padding:18px}.detail-cover .art-title{font-size:68px}.detail-actions{align-items:stretch;flex-direction:column}.detail-actions .text-link{margin:8px 0 0}.github-card{padding:22px 18px}.github-card strong{font-size:15px}.subpage{padding-bottom:75px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.ticker-track{animation:none}.in-view{animation:none}}
+
+/* ============================================================
+   MOTION UPGRADE — аккуратные анимации и микровзаимодействия
+   (добавлено поверх базовых стилей, ничего в них не меняя)
+   ============================================================ */
+:root{
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+  --grain-opacity:.05;
+}
+:root[data-theme=light]{--grain-opacity:.035}
+
+html{scrollbar-color:var(--accent) transparent}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+
+/* ---- плёночное зерно поверх страницы ---- */
+body::after{
+  content:"";position:fixed;inset:-80px;z-index:60;pointer-events:none;opacity:var(--grain-opacity);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+  animation:grainShift .9s steps(5) infinite;
+  will-change:transform;
+}
+:root[data-theme=light] body::after{mix-blend-mode:multiply}
+@keyframes grainShift{
+  0%{transform:translate(0,0)}20%{transform:translate(-8px,5px)}40%{transform:translate(6px,-9px)}
+  60%{transform:translate(-5px,8px)}80%{transform:translate(9px,4px)}100%{transform:translate(0,0)}
+}
+
+/* ---- тонкая полоса прогресса скролла ---- */
+.scroll-progress{
+  position:fixed;top:0;left:0;right:0;height:2px;z-index:90;pointer-events:none;
+  transform-origin:0 50%;transform:scaleX(0);opacity:.95;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+}
+
+/* ---- липкая шапка с матовым стеклом при скролле ---- */
+.site-header{
+  position:sticky;top:0;z-index:40;min-height:88px;border-bottom-color:transparent;
+  transition:min-height .45s var(--ease),border-color .3s;
+}
+.site-header::before{
+  content:"";position:absolute;top:0;bottom:-1px;left:calc(50% - 50vw);right:calc(50% - 50vw);
+  z-index:-1;opacity:0;pointer-events:none;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border-bottom:1px solid var(--line);
+  transition:opacity .35s var(--ease);
+}
+.site-header.is-stuck{min-height:64px;border-bottom-color:transparent}
+.site-header.is-stuck::before{opacity:1}
+.site-nav a{position:relative;padding:6px 0}
+.site-nav a::before{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);
+  transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s var(--ease);
+}
+.site-nav a:hover::before{transform:scaleX(1);transform-origin:0 50%}
+
+/* ---- плавающие пятна фона ---- */
+.ambient{animation:drift 22s var(--ease-soft) infinite alternate;will-change:transform}
+.ambient-two{animation-duration:28s;animation-direction:alternate-reverse}
+@keyframes drift{
+  from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(-70px,80px,0) scale(1.18)}
+}
+
+/* ---- появление hero при загрузке ---- */
+body.is-ready .hero .hero-kicker{animation:heroUp .9s var(--ease) .05s both}
+body.is-ready .hero .hero-intro{animation:heroUp .9s var(--ease) .16s both}
+body.is-ready .hero h1{animation:heroTitle 1.15s var(--ease) .24s both}
+body.is-ready .hero .hero-bottom{animation:heroUp .95s var(--ease) .46s both}
+body.is-ready .hero .hero-index{animation:heroFade 1.2s var(--ease) .7s both}
+@keyframes heroUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes heroTitle{
+  from{opacity:0;transform:translateY(46px);clip-path:inset(0 0 100% 0)}
+  to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+}
+@keyframes heroFade{from{opacity:0}to{opacity:1}}
+.hero h1 .outline-word{transition:color .5s var(--ease),-webkit-text-stroke-color .5s var(--ease)}
+.hero h1:hover .outline-word{color:var(--text);-webkit-text-stroke-color:transparent}
+
+/* ---- появление блоков при скролле ---- */
+.in-view{animation:none}
+.rv{opacity:0}
+.rv.in-view{animation:rvUp .95s var(--ease) both;animation-delay:var(--d,0ms)}
+@keyframes rvUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+/* ---- бегущая строка управляется из JS (реагирует на скролл) ---- */
+.ticker-track{animation:none;will-change:transform}
+
+/* ---- кнопки и ссылки ---- */
+.button{
+  transition:transform .35s var(--ease),background .3s,color .3s,border-color .3s,box-shadow .35s var(--ease);
+}
+.button:hover{transform:translateY(-3px)}
+.button:active{transform:translateY(-1px) scale(.985)}
+.button span{display:inline-block;transition:transform .4s var(--ease)}
+.button:hover span{transform:translate(3px,-3px)}
+.button-primary{box-shadow:0 10px 30px -12px color-mix(in srgb,var(--accent) 70%,transparent)}
+.button-primary:hover{box-shadow:0 16px 38px -12px color-mix(in srgb,var(--accent) 85%,transparent)}
+.text-link{transition:color .25s,border-color .25s}
+.text-link span{display:inline-block;transition:transform .4s var(--ease)}
+.text-link:hover span{transform:translate(4px,-4px)}
+.card-arrow{transition:background .3s,color .3s,border-color .3s,transform .5s var(--ease)}
+.project-card:hover .card-arrow{background:var(--accent);color:#130b1d;transform:rotate(45deg)}
+.round-link{transition:transform .5s var(--ease),box-shadow .4s}
+.round-link:hover{transform:rotate(45deg) scale(1.07);box-shadow:0 16px 36px -16px color-mix(in srgb,var(--accent) 75%,transparent)}
+.theme-toggle{transition:border-color .3s,color .3s,background .3s,transform .35s var(--ease)}
+.theme-toggle:hover{border-color:var(--accent)}
+.theme-icon{display:inline-block;transition:transform .55s var(--ease)}
+.theme-toggle:hover .theme-icon{transform:rotate(90deg)}
+
+/* ---- карточки проектов ---- */
+.project-card{transition:transform .55s var(--ease)}
+.project-card:hover{transform:translateY(-6px)}
+.project-art,.detail-cover{transition:border-color .5s var(--ease),box-shadow .6s var(--ease)}
+.project-card:hover .project-art{
+  border-color:color-mix(in srgb,var(--accent) 55%,var(--line));
+  box-shadow:0 34px 70px -40px color-mix(in srgb,var(--accent) 65%,transparent);
+}
+.project-art::after,.detail-cover::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;
+  transition:opacity .55s var(--ease);
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.11),transparent 60%);
+}
+.project-art:hover::after,.detail-cover:hover::after{opacity:1}
+.art-orbit{transition:transform .75s var(--ease);will-change:transform}
+.project-art:hover .art-orbit,.detail-cover:hover .art-orbit{
+  transform:translate(calc(var(--px,0)*-22px),calc(var(--py,0)*-22px)) scale(1.05);
+}
+.art-title{transition:transform .75s var(--ease)}
+.project-art:hover .art-title,.detail-cover:hover .art-title{
+  transform:translate(calc(var(--px,0)*7px),calc(var(--py,0)*7px));
+}
+
+/* ---- навыки, чипсы, строки ---- */
+.skill-chips span{transition:transform .4s var(--ease),border-color .3s,color .3s,background .3s}
+.skill-chips span:hover{
+  transform:translateY(-4px);border-color:var(--accent);color:var(--text);
+  background:color-mix(in srgb,var(--accent) 10%,transparent);
+}
+.skills-list article{
+  position:relative;transition:padding-left .45s var(--ease),border-color .3s;
+}
+.skills-list article:hover{padding-left:14px;border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.skills-list article::before{
+  content:"";position:absolute;left:0;top:22px;bottom:22px;width:2px;background:var(--accent);
+  transform:scaleY(0);transform-origin:50% 0;transition:transform .45s var(--ease);
+}
+.skills-list article:hover::before{transform:scaleY(1)}
+.about-note{transition:border-color .4s,transform .5s var(--ease)}
+.about-note:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-4px)}
+.github-card{
+  transition:border-color .3s,transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.github-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 26px 60px -34px color-mix(in srgb,var(--accent) 70%,transparent);
+}
+.github-card b{display:inline-block;transition:transform .45s var(--ease)}
+.github-card:hover b{transform:translate(4px,-4px)}
+
+/* ---- подсветка слов в блоке «подход» по мере скролла ---- */
+.statement h2 .w{opacity:.2;transition:opacity .55s var(--ease);color:inherit}
+.statement h2 .w.on{opacity:1}
+
+/* ---- плавные переходы между страницами (Chrome/Edge) ---- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){
+  animation-duration:.38s;animation-timing-function:var(--ease);
+}
+
+/* ---- адаптив для новых элементов ---- */
+@media(max-width:800px){
+  .site-header{min-height:74px}
+  .site-header.is-stuck{min-height:62px}
+  .site-header.is-stuck .site-nav{top:62px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1}
+  .statement h2 .w{opacity:1;transition:none}
+  .ambient,.ticker-track,body::after{animation:none!important}
+}
