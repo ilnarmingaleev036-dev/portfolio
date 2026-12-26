@@ -182,3 +182,69 @@ body.is-ready .hero .hero-index{animation:heroFade 1.2s var(--ease) .7s both}
   .statement h2 .w{opacity:1;transition:none}
   .ambient,.ticker-track,body::after{animation:none!important}
 }
+
+
+/* ============================================================
+   V2 — MONOCHROME + BACKGROUND FX
+   Чёрно-белая палитра, фоновые частицы, прожектор за курсором,
+   волна букв в заголовках и бесшовная бегущая строка.
+   ============================================================ */
+:root{
+  --bg:#0a0a0a;--surface:#121212;--surface-2:#1a1a1a;
+  --text:#f3f2ee;--muted:#9b9b97;--line:rgba(255,255,255,.14);
+  --accent:#f3f2ee;--accent-2:#d4d4d0;
+  --on-accent:#0a0a0a;
+  --grain-opacity:.055;
+}
+:root[data-theme=light]{
+  --bg:#f4f4f1;--surface:#ffffff;--surface-2:#e9e9e5;
+  --text:#101010;--muted:#63635f;--line:rgba(0,0,0,.14);
+  --accent:#101010;--accent-2:#2e2e2c;
+  --on-accent:#ffffff;
+  --grain-opacity:.04;
+}
+
+/* ---- контраст текста на акцентных элементах ---- */
+.button-primary,.secret-toast,.round-link,.card-arrow:hover{color:var(--on-accent)}
+.button-light{background:var(--text);color:var(--bg);border-color:var(--text)}
+.button-light:hover{background:var(--accent-2);border-color:var(--accent-2);color:var(--on-accent)}
+::selection{background:var(--accent);color:var(--on-accent)}
+
+/* ---- фон: серые пятна + канвас частиц ---- */
+.ambient-one{background:#e6e6e2;opacity:.10}
+.ambient-two{background:#bdbdb8;opacity:.07}
+:root[data-theme=light] .ambient-one{background:#787878;opacity:.10}
+:root[data-theme=light] .ambient-two{background:#9a9a9a;opacity:.08}
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+/* ---- обложки проектов: ч/б, светлый текст в обеих темах ---- */
+.project-art,.detail-cover{color:#f3f2ee}
+.project-art .art-label,.project-art .art-index,
+.detail-cover .art-label,.detail-cover .art-index{color:rgba(243,242,238,.62)}
+.project-art .art-title,.detail-cover .art-title{color:#f3f2ee}
+.project-art:before,.detail-cover:before{
+  background:radial-gradient(circle at 75% 45%,rgba(255,255,255,.3),transparent 42%),linear-gradient(135deg,#151515,#252525);
+}
+.art-beam:before{background:radial-gradient(circle at 75% 45%,rgba(255,255,255,.26),transparent 40%),linear-gradient(135deg,#101010,#232323)}
+.art-rust:before{background:radial-gradient(circle at 28% 58%,rgba(255,255,255,.24),transparent 42%),linear-gradient(135deg,#181818,#0f0f0f)}
+.art-mark:before{background:radial-gradient(circle at 70% 38%,rgba(255,255,255,.32),transparent 44%),linear-gradient(135deg,#121212,#2a2a2a)}
+.art-sonora:before{background:radial-gradient(circle at 50% 70%,rgba(255,255,255,.28),transparent 44%),linear-gradient(135deg,#0e0e0e,#242424)}
+.art-orbit{border-color:rgba(255,255,255,.32);box-shadow:0 0 0 28px rgba(255,255,255,.04),0 0 0 58px rgba(255,255,255,.025)}
+.project-card:hover .project-art{border-color:rgba(255,255,255,.6);box-shadow:0 34px 70px -40px rgba(0,0,0,.65)}
+.detail-cover:hover{border-color:rgba(255,255,255,.55)}
+.project-art::after,.detail-cover::after{
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.14),transparent 60%);
+}
+.github-card:hover{box-shadow:0 26px 60px -34px rgba(0,0,0,.55)}
+
+/* ---- бегущая строка: бесшовные группы + вращающиеся звёздочки ---- */
+.ticker-track{display:flex;width:max-content;animation:none;will-change:transform}
+.tk-group{display:flex;align-items:center;flex:none;white-space:nowrap}
+.ticker i{display:inline-block;animation:tkSpin 7s linear infinite}
+@keyframes tkSpin{to{transform:rotate(360deg)}}
+
+/* ---- волна букв в заголовках ---- */
+.ch{display:inline-block;transition:transform .38s var(--ease);will-change:transform}
+
+/* hero-заголовок после раскрытия не должен обрезать буквы при hover */
+body.is-ready .hero h1{animation:heroTitle 1.15s var(--ease) .24s backwards}
