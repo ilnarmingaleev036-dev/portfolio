@@ -110,9 +110,9 @@
         '<h1 class="page-title">ТАКОГО<br><span>ПРОЕКТА НЕТ.</span></h1>' +
         '<p class="page-lead">Похоже, ссылка ведёт не туда. Вернись к списку проектов, там всё на своих местах.</p>' +
         '<a class="button button-primary" href="projects.html">Ко всем проектам <span>↗</span></a>';
-      document.title = "Проект не найден — prokaznik";
+      document.title = "Проект не найден — Ильнар";
     } else {
-      document.title = p.name + " — prokaznik";
+      document.title = p.name + " — Ильнар";
       host.innerHTML =
         `<p class="eyebrow">ПРОЕКТ / 0${p.id} · ${p.type.toUpperCase()}</p>` +
         `<h1 class="page-title">${p.name.replace(" ", "<br>")}<span>.</span></h1>` +
